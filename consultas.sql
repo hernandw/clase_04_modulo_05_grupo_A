@@ -188,8 +188,31 @@ WHERE columna = (
 - crear empleados: id_empleado, nombre, cargo, salario, fecha_ingreso, id_departamento
 
 1 Mostrar empleados con su departamento
+
+select id_empleado, e.nombre, cargo, d.nombre as nombre_departamento from empleados e
+JOIN departamentos d
+ON e.id_departamento = d.id_departamento;
+
+
+
+
 2 Empleados del departamento TI
+
+select id_empleado, e.nombre, cargo, d.nombre as nombre_departamento from empleados e
+JOIN departamentos d
+ON e.id_departamento = d.id_departamento
+WHERE d.nombre = 'TI';
+
+
+
 3 Cantidad de empleados por departamento
+
+select d.nombre as departamento, count(e.id_departamento) as total_empleados
+from empleados e
+join departamentos d
+ON e.id_departamento = d.id_departamento
+group by d.nombre;
 
 4 Salario promedio por departamento
 5 Departamento con más empleados
+
